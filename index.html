@@ -300,6 +300,7 @@
   }
   .curhat-login:hover{background:#e2e8f0}
   .curhat-login img{width:17px;height:17px}
+  .curhat-err{display:none;margin-bottom:8px;padding:8px 12px;border-radius:10px;background:rgba(239,68,68,.12);border:1px solid rgba(248,113,113,.35);color:#fca5a5;font-size:12px;line-height:1.4}
 
   /* Footer */
   footer{
@@ -492,6 +493,7 @@
     </div>
 
     <div class="curhat-foot" id="curhatFoot">
+      <div class="curhat-err" id="curhatError"></div>
       <button type="button" class="curhat-login" id="curhatLogin">
         <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
         <span>Sign in to Chat</span>
@@ -535,7 +537,7 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-  import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
   import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -559,6 +561,13 @@
   const loginBtn = document.getElementById('curhatLogin');
   const formEl = document.getElementById('curhatForm');
   const inputEl = document.getElementById('curhatInput');
+  const errEl = document.getElementById('curhatError');
+
+  const showError = (msg) => {
+    if (!msg) { errEl.style.display = 'none'; errEl.textContent = ''; return; }
+    errEl.textContent = msg;
+    errEl.style.display = 'block';
+  };
 
   let currentUser = null;
   let cachedMessages = [];
@@ -625,15 +634,24 @@
     console.error('Firestore Error:', err);
   });
 
+  getRedirectResult(auth).catch((error) => {
+    if (error) showError(`Login gagal (${error.code}): ${error.message}`);
+  });
+
   loginBtn.onclick = async () => {
+    showError('');
     try {
       await signInWithPopup(auth, provider);
     } catch (error) {
-      console.error('Login Error:', error.message);
+      console.error('Login Error:', error.code, error.message);
       if (error.code === 'auth/popup-blocked') {
         await signInWithRedirect(auth, provider);
       } else if (error.code === 'auth/unauthorized-domain') {
-        alert('Domain ini belum ditambahkan di Authorized Domains Firebase Console.');
+        showError(`Domain "${location.hostname}" belum ditambahkan di Firebase Console → Authentication → Settings → Authorized domains.`);
+      } else if (error.code === 'auth/popup-closed-by-user' || error.code === 'auth/cancelled-popup-request') {
+        showError('Popup login ditutup atau diblokir. Jika memakai browser bawaan/webview, coba buka di Chrome/Edge.');
+      } else {
+        showError(`Login gagal (${error.code || 'error'}): ${error.message}`);
       }
     }
   };
