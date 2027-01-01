@@ -8,9 +8,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#090b10;
-    --card:#12151e;
-    --card-2:#171b26;
+    --bg:#090d16;
+    --card:rgba(15,22,36,.78);
+    --card-2:rgba(23,31,48,.9);
     --line:#252a38;
     --muted:#9aa3b2;
     --green:#3ddc84;
@@ -21,10 +21,13 @@
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
+    min-height:100vh;
     background:
-      radial-gradient(900px 480px at 85% -10%, rgba(56,189,248,.10), transparent 60%),
-      radial-gradient(700px 420px at 10% 25%, rgba(99,102,241,.08), transparent 60%),
-      var(--bg);
+      radial-gradient(900px 520px at 50% 0%, rgba(56,189,248,.14), transparent 65%),
+      radial-gradient(700px 460px at 85% 35%, rgba(168,85,247,.12), transparent 65%),
+      radial-gradient(700px 420px at 10% 70%, rgba(56,189,248,.08), transparent 65%),
+      linear-gradient(180deg, #0d1422 0%, #090d16 100%);
+    background-attachment:fixed;
     color:#fff;
     font-family:Inter,Arial,sans-serif;
     line-height:1.45;
@@ -116,12 +119,8 @@
     position:relative;overflow:hidden;
     border-radius:18px;
     border:1px solid rgba(56,189,248,.32);
-    background:
-      radial-gradient(500px 260px at 50% 0%, rgba(56,189,248,.16), transparent 70%),
-      radial-gradient(400px 220px at 85% 35%, rgba(168,85,247,.14), transparent 70%),
-      linear-gradient(180deg, #0d1422 0%, #090d16 100%);
+    background:transparent;
     padding:clamp(22px,4.5vw,38px);
-    box-shadow:0 20px 50px rgba(0,0,0,.45);
   }
   .steam-box::before{
     content:"";position:absolute;inset:0;
