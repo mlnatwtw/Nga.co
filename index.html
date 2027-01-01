@@ -3,69 +3,266 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nga.co | Semua Kebutuhan Digital & Mod</title>
+<title>Nga.co | Semua Kebutuhan Digital, Mod &amp; Steam Inject</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0a0a0c;--card:#151517;--line:#2a2a2e;--muted:#9b9ba3;--green:#3ddc84}
+  :root{
+    --bg:#090b10;
+    --card:#12151e;
+    --card-2:#171b26;
+    --line:#252a38;
+    --muted:#9aa3b2;
+    --green:#3ddc84;
+    --cyan:#38bdf8;
+    --indigo:#6366f1;
+    --discord:#5865F2;
+  }
   *{margin:0;padding:0;box-sizing:border-box}
-  body{background:var(--bg);color:#fff;font-family:Inter,Arial,sans-serif}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(900px 480px at 85% -10%, rgba(56,189,248,.10), transparent 60%),
+      radial-gradient(700px 420px at 10% 25%, rgba(99,102,241,.08), transparent 60%),
+      var(--bg);
+    color:#fff;
+    font-family:Inter,Arial,sans-serif;
+    line-height:1.45;
+  }
   a{color:inherit;text-decoration:none}
+  img{max-width:100%}
   .wrap{max-width:756px;margin:auto;padding:clamp(20px,5.6vw,44px)}
+
+  /* Header */
   header{display:flex;align-items:center;gap:12px}
-  .logo{height:clamp(36px,8vw,56px)}
-  .brand{font-size:clamp(24px,5.2vw,40px);font-weight:800;letter-spacing:-.02em}
-  .online{font-size:11px;font-weight:700;color:var(--green);border:1px solid #1f5c3b;background:#0f2218;border-radius:99px;padding:5px 10px}
+  .logo{height:clamp(36px,8vw,52px);border-radius:10px}
+  .brand{font-size:clamp(23px,5.2vw,36px);font-weight:800;letter-spacing:-.02em}
+  .online{
+    font-size:11px;font-weight:700;color:var(--green);
+    border:1px solid #1f5c3b;background:#0f2218;border-radius:99px;
+    padding:5px 10px;white-space:nowrap;animation:kedip 1.2s ease-in-out infinite
+  }
+  @keyframes kedip{50%{opacity:.25}}
+  .verified-top{
+    display:none;margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.06em;
+    color:#bae6fd;border:1px solid rgba(56,189,248,.3);background:rgba(56,189,248,.08);
+    border-radius:99px;padding:6px 12px
+  }
   .btns{margin-left:auto;display:flex;gap:10px}
-  button{width:44px;height:44px;border-radius:11px;background:var(--card);border:1px solid var(--line);color:#bbb;font-size:17px;cursor:pointer}
-  nav{display:none;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px}
+  .btns button{
+    width:44px;height:44px;border-radius:11px;background:var(--card);
+    border:1px solid var(--line);color:#cbd5e1;font-size:17px;cursor:pointer;
+    transition:border-color .2s,background .2s
+  }
+  .btns button:hover{border-color:#4b5563;background:var(--card-2)}
+  nav{
+    display:none;margin-top:14px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:6px
+  }
   nav.open{display:grid}
-  nav a{padding:12px}
-  h1{font-size:clamp(34px,7.4vw,56px);line-height:1.12;letter-spacing:-.025em;margin:52px 0 18px;max-width:11.5em}
-  .sub{color:var(--muted);font-size:clamp(15px,3vw,22px);line-height:1.5;max-width:27em;margin-bottom:48px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;transition:border-color .2s}
-  a.card:hover,a.card:focus-visible{border-color:#666}
-  .dc{display:flex;align-items:center;gap:18px;padding:clamp(18px,4vw,34px) clamp(16px,4vw,30px)}
-  .icon{display:grid;place-items:center;width:64px;height:64px;flex:none;border-radius:13px;font-size:30px;border:1px solid var(--line);background:#1d1d20}
-  .dc .icon{background:#262842;border-color:#464a7c}
-  h2{font-size:clamp(17px,3.6vw,27px)}
-  p.desc{color:var(--muted);font-size:clamp(13px,2.3vw,17px);margin-top:5px}
-  .go{margin-left:auto;flex:none;width:50px;height:50px;border-radius:12px;background:#fff;color:#000;display:grid;place-items:center;font-size:20px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,24px);margin-top:24px}
-  .tile{padding:clamp(16px,3.4vw,26px);display:flex;flex-direction:column;min-height:258px}
-  .tile h2{margin-top:auto;font-size:clamp(16px,3vw,22px)}
+  nav a{padding:12px 14px;border-radius:10px;font-weight:600;color:#e2e8f0}
+  nav a:hover{background:var(--card-2)}
+
+  /* Hero */
+  h1{font-size:clamp(32px,7.2vw,54px);line-height:1.12;letter-spacing:-.025em;margin:48px 0 16px;max-width:11.5em}
+  .sub{color:var(--muted);font-size:clamp(15px,2.8vw,20px);line-height:1.55;max-width:28em;margin-bottom:24px}
+  .hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+  .pill{
+    font-size:12px;font-weight:600;color:#cbd5e1;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);
+    border-radius:99px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px
+  }
+  .pill i{color:var(--cyan)}
+
+  /* Cards */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;transition:border-color .2s,transform .2s}
+  a.card:hover,a.card:focus-visible,button.card:hover,button.card:focus-visible{border-color:#525d78;transform:translateY(-1px)}
+  .dc{display:flex;align-items:center;gap:18px;padding:clamp(18px,4vw,30px) clamp(16px,4vw,28px)}
+  .icon{
+    display:grid;place-items:center;width:60px;height:60px;flex:none;
+    border-radius:13px;font-size:28px;border:1px solid var(--line);background:#1b1f2c
+  }
+  .dc .icon{background:#23284a;border-color:#4b5396;color:#fff}
+  h2{font-size:clamp(17px,3.4vw,25px)}
+  p.desc{color:var(--muted);font-size:clamp(13px,2.2vw,16px);margin-top:4px}
+  .go{
+    margin-left:auto;flex:none;width:46px;height:46px;border-radius:12px;
+    background:#fff;color:#000;display:grid;place-items:center;font-size:18px
+  }
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,20px);margin-top:20px}
+  .tile{padding:clamp(16px,3.4vw,24px);display:flex;flex-direction:column;min-height:220px}
+  .tile h2{margin-top:auto;font-size:clamp(16px,3vw,21px)}
   .row{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
   .row i{color:var(--muted)}
-  .wa{background:#12301f;border-color:#24603d}
+  .wa{background:#112e1f;border-color:#235d3b;color:#4ade80}
   .tt{text-shadow:2px 1px #fe2c55,-2px -1px #25f4ee}
-  .label{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:600;margin:56px 0 24px;font-size:17px}
-  .label::before{content:"";width:18px;height:3px;background:var(--green)}
-  .product{overflow:hidden}
+
+  /* Section Labels */
+  .label{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    color:var(--muted);font-weight:700;margin:56px 0 20px;font-size:15px;letter-spacing:.04em
+  }
+  .label-left{display:flex;align-items:center;gap:10px}
+  .label-left::before{content:"";width:18px;height:3px;background:var(--green);border-radius:2px}
+  .label-left.cyan::before{background:var(--cyan)}
+  .label-badge{
+    font-size:11px;font-weight:700;color:#bae6fd;
+    border:1px solid rgba(56,189,248,.35);background:rgba(56,189,248,.08);
+    border-radius:99px;padding:4px 10px
+  }
+
+  /* Steam Inject Showcase */
+  .steam-box{
+    position:relative;overflow:hidden;
+    border-radius:22px;
+    border:1px solid rgba(56,189,248,.32);
+    background:
+      radial-gradient(500px 260px at 50% 0%, rgba(56,189,248,.16), transparent 70%),
+      radial-gradient(400px 220px at 85% 35%, rgba(168,85,247,.14), transparent 70%),
+      linear-gradient(180deg, #0f1624 0%, #0b0f18 100%);
+    padding:clamp(22px,4.5vw,38px);
+    box-shadow:0 20px 50px rgba(0,0,0,.45);
+  }
+  .steam-head{text-align:center;margin-bottom:26px}
+  .steam-eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:700;letter-spacing:.08em;color:#7dd3fc;
+    border:1px solid rgba(56,189,248,.35);background:rgba(15,23,42,.75);
+    border-radius:99px;padding:5px 14px;margin-bottom:14px
+  }
+  .steam-title{
+    font-size:clamp(30px,6.5vw,52px);font-weight:900;letter-spacing:.03em;line-height:1.05;
+    background:linear-gradient(180deg,#ffffff 25%,#93c5fd 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 18px rgba(56,189,248,.35));
+  }
+  .steam-sub{font-size:clamp(14px,2.5vw,18px);color:#e2e8f0;font-weight:600;margin-top:8px}
+
+  /* Price Tag */
+  .price-wrap{display:flex;flex-direction:column;align-items:center;margin:22px 0 24px}
+  .price-tag{
+    position:relative;
+    display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:16px 38px;border-radius:16px;
+    background:linear-gradient(135deg, rgba(14,116,144,.32), rgba(79,70,229,.22));
+    border:1.5px solid rgba(56,189,248,.65);
+    box-shadow:0 0 28px rgba(56,189,248,.22), inset 0 0 18px rgba(56,189,248,.12);
+  }
+  .price-tag span{font-size:12px;font-weight:800;letter-spacing:.12em;color:#bae6fd}
+  .price-tag strong{
+    font-size:clamp(36px,7vw,54px);font-weight:900;line-height:1;letter-spacing:-.02em;
+    color:#fff;text-shadow:0 0 20px rgba(56,189,248,.6);margin-top:4px
+  }
+  .trust-strip{
+    margin-top:14px;
+    font-size:11px;font-weight:700;letter-spacing:.07em;color:#cbd5e1;
+    border:1px solid rgba(148,163,184,.25);background:rgba(15,23,42,.7);
+    border-radius:99px;padding:6px 14px;text-align:center
+  }
+
+  /* Feature List */
+  .feat-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;
+    background:rgba(15,23,42,.65);border:1px solid rgba(148,163,184,.18);
+    border-radius:16px;padding:18px;margin-bottom:16px
+  }
+  .feat-item{display:flex;align-items:center;gap:11px;font-size:clamp(13px,2.2vw,15px);font-weight:600;color:#e2e8f0}
+  .feat-item i{
+    width:32px;height:32px;flex:none;border-radius:9px;display:grid;place-items:center;
+    font-size:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)
+  }
+  .feat-item .c-bolt{color:#facc15}
+  .feat-item .c-shield{color:#4ade80}
+  .feat-item .c-pad{color:#818cf8}
+  .feat-item .c-coin{color:#fbbf24}
+
+  /* Service Options */
+  .svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  .svc-card{
+    display:flex;align-items:center;gap:14px;
+    padding:16px;border-radius:14px;
+    background:rgba(17,24,39,.82);border:1px solid rgba(148,163,184,.2);
+    transition:border-color .2s,transform .2s
+  }
+  .svc-card:hover{border-color:rgba(56,189,248,.6);transform:translateY(-1px)}
+  .svc-card .svc-ico{
+    width:44px;height:44px;flex:none;border-radius:11px;display:grid;place-items:center;
+    font-size:20px;background:rgba(56,189,248,.12);color:#7dd3fc;border:1px solid rgba(56,189,248,.25)
+  }
+  .svc-card h3{font-size:clamp(14px,2.4vw,16px);font-weight:700}
+  .svc-card p{font-size:12px;color:var(--muted);margin-top:2px}
+
+  /* Steam CTA Bar */
+  .steam-cta{display:grid;gap:10px}
+  .cta-dc{
+    display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:14px;
+    background:linear-gradient(135deg, rgba(88,101,242,.28), rgba(56,189,248,.14));
+    border:1px solid rgba(88,101,242,.55);transition:border-color .2s,transform .2s
+  }
+  .cta-dc:hover{border-color:#818cf8;transform:translateY(-1px)}
+  .cta-dc .dc-ico{
+    width:44px;height:44px;flex:none;border-radius:11px;display:grid;place-items:center;
+    background:var(--discord);color:#fff;font-size:21px
+  }
+  .cta-dc h3{font-size:clamp(14px,2.5vw,17px);font-weight:800;letter-spacing:.02em}
+  .cta-dc p{font-size:12.5px;color:#cbd5e1;margin-top:2px}
+  .cta-dc .arrow{margin-left:auto;color:#fff;font-size:16px}
+
+  .cta-wa{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:11px 16px;border-radius:12px;
+    background:rgba(17,46,31,.8);border:1px solid #235d3b;
+    font-size:13.5px;font-weight:700;color:#d1fae5;transition:border-color .2s
+  }
+  .cta-wa:hover{border-color:#4ade80}
+  .cta-wa i{color:#4ade80;font-size:16px}
+
+  /* Product / Rilis Terbaru */
+  .product{
+    display:block;width:100%;height:auto;padding:0;color:#fff;font:inherit;
+    text-align:left;border-radius:18px;overflow:hidden;cursor:pointer
+  }
   .art{overflow:hidden;border-bottom:1px solid var(--line);background:#101012}
   .art img{width:100%;height:auto;display:block}
   .info{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:18px}
   .info h3{font-size:clamp(15px,2.8vw,20px)}
   .tag{font-size:12px;color:#bbb;border:1px solid var(--line);background:#222226;border-radius:99px;padding:4px 10px}
-  footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13px;padding:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:24px}
-  @media(max-width:480px){
-    .grid{gap:12px}.tile{min-height:200px}.online{font-size:9px;padding:4px 7px}
-    header{gap:7px}.logo{height:30px}.brand{font-size:21px}.btns{gap:6px}.btns button{width:36px;height:36px}
-    .icon{width:52px;height:52px;font-size:24px}.go{width:40px;height:40px}
-    .products{grid-template-columns:1fr}
-  }
-  .product{display:block;width:100%;height:auto;padding:0;color:#fff;font:inherit;text-align:left;border-radius:18px}
+
+  /* Dialog */
   dialog{margin:auto;border:0;background:transparent;max-width:92vw;overflow:visible;color:#fff}
   dialog::backdrop{background:#000d}
   dialog img{display:block;max-width:92vw;max-height:80vh;border-radius:12px}
-  .close{display:block;margin:0 0 10px auto}
-  .online{white-space:nowrap;animation:kedip 1.2s ease-in-out infinite}
-  @keyframes kedip{50%{opacity:.25}}
-  img{max-width:100%}
+  .close{
+    display:block;margin:0 0 10px auto;width:40px;height:40px;border-radius:10px;
+    background:var(--card);border:1px solid var(--line);color:#fff;font-size:16px;cursor:pointer
+  }
+
+  /* Footer */
+  footer{
+    border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13px;
+    padding:22px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:36px
+  }
+  .foot-link{color:#e2e8f0;font-weight:700}
+  .foot-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px}
+
+  /* Responsive */
+  @media(max-width:600px){
+    .feat-grid,.svc-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:480px){
+    .grid{gap:12px}.tile{min-height:190px}.online{font-size:9px;padding:4px 7px}
+    header{gap:7px}.logo{height:30px}.brand{font-size:21px}.btns{gap:6px}.btns button{width:36px;height:36px}
+    .icon{width:50px;height:50px;font-size:22px}.go{width:38px;height:38px}
+    .price-tag{padding:14px 28px}
+  }
   @media(max-width:360px){.online{font-size:0}.dot{font-size:12px}.tile{padding:12px}.go{display:none}}
   @media(min-width:960px){
     .wrap{max-width:1140px}
-    .hero{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center;margin-top:48px}
-    .hero h1{margin-top:0;font-size:52px}.hero .sub{margin-bottom:0;font-size:20px}
+    .verified-top{display:inline-flex;align-items:center;gap:6px}
+    .btns{margin-left:10px}
+    .hero{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center;margin-top:42px}
+    .hero h1{margin-top:0;font-size:50px}.hero .sub{margin-bottom:20px;font-size:19px}
+    .hero-pills{margin-bottom:0}
   }
 </style>
 </head>
@@ -75,55 +272,157 @@
     <img class="logo" src="logo.png" alt="Logo Nga.co">
     <span class="brand">Nga.co</span>
     <span class="online"><span class="dot">●</span> ONLINE</span>
+    <span class="verified-top"><i class="fa-solid fa-circle-check"></i> STEAM &amp; MOD • VERIFIED</span>
     <div class="btns">
       <button id="menuBtn" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
       <button id="shareBtn" aria-label="Bagikan"><i class="fa-solid fa-share-nodes"></i></button>
     </div>
   </header>
+
   <nav id="menu">
+    <a href="#steam-inject">Steam Inject</a>
+    <a href="#rilis">Rilis Terbaru</a>
     <a href="https://discord.gg/bnjMjWaqkR" target="_blank" rel="noopener">Discord</a>
     <a href="https://wa.me/6285817252664" target="_blank" rel="noopener">WhatsApp</a>
     <a href="https://www.tiktok.com/@ngaco221" target="_blank" rel="noopener">TikTok</a>
-    <a href="#rilis">Rilis terbaru</a>
   </nav>
 
-  <div class="hero"><div>
-  <h1>Semua Kebutuhan Digital &amp; Mod Dalam Satu Tempat.</h1>
-  <p class="sub">Semua produk, update, dan info lengkap ada di Discord. Gabung sekarang!</p>
-  </div><div>
+  <!-- Hero Section (Lama + Terpadu) -->
+  <section class="hero">
+    <div>
+      <h1>Semua Kebutuhan Digital &amp; Mod Dalam Satu Tempat.</h1>
+      <p class="sub">Mulai dari Mod eksklusif hingga layanan Steam Inject murah, aman &amp; cepat. Semua produk, pricelist, dan update lengkap ada di Discord!</p>
+      <div class="hero-pills">
+        <span class="pill"><i class="fa-solid fa-bolt"></i> Proses Kilat</span>
+        <span class="pill"><i class="fa-solid fa-shield-halved"></i> 100% Aman &amp; Legal</span>
+        <span class="pill"><i class="fa-brands fa-steam"></i> Steam Inject Mulai 30K</span>
+      </div>
+    </div>
 
-  <a class="card dc" href="https://discord.gg/bnjMjWaqkR" target="_blank" rel="noopener">
-    <span class="icon"><i class="fa-brands fa-discord"></i></span>
-    <span><h2>Gabung Discord</h2><p class="desc">Semua produk, katalog &amp; support lengkap ada di sini</p></span>
-    <span class="go"><i class="fa-solid fa-arrow-right"></i></span>
-  </a>
+    <div>
+      <a class="card dc" href="https://discord.gg/bnjMjWaqkR" target="_blank" rel="noopener">
+        <span class="icon"><i class="fa-brands fa-discord"></i></span>
+        <span>
+          <h2>Gabung Discord</h2>
+          <p class="desc">Semua produk, pricelist &amp; support lengkap ada di sini</p>
+        </span>
+        <span class="go"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
 
-  <div class="grid">
-    <a class="card tile" href="https://wa.me/6285817252664?text=Halo%20Nga.co%2C%20saya%20mau%20order" target="_blank" rel="noopener">
-      <span class="icon wa"><i class="fa-brands fa-whatsapp"></i></span>
-      <h2>Order via WhatsApp</h2>
-      <div class="row"><p class="desc">Respon cepat 24/7</p><i class="fa-solid fa-arrow-right"></i></div>
-    </a>
-    <a class="card tile" href="https://www.tiktok.com/@ngaco221" target="_blank" rel="noopener">
-      <span class="icon"><i class="fa-brands fa-tiktok tt"></i></span>
-      <h2>Support Nga.co</h2>
-      <div class="row"><p class="desc">Follow &amp; dukung di TikTok</p><i class="fa-solid fa-arrow-right"></i></div>
-    </a>
+      <div class="grid">
+        <a class="card tile" href="https://wa.me/6285817252664?text=Halo%20Nga.co%2C%20saya%20mau%20order" target="_blank" rel="noopener">
+          <span class="icon wa"><i class="fa-brands fa-whatsapp"></i></span>
+          <h2>Order via WhatsApp</h2>
+          <div class="row"><p class="desc">Fast response 24/7</p><i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+        <a class="card tile" href="https://www.tiktok.com/@ngaco221" target="_blank" rel="noopener">
+          <span class="icon"><i class="fa-brands fa-tiktok tt"></i></span>
+          <h2>Support Nga.co</h2>
+          <div class="row"><p class="desc">Follow &amp; dukung di TikTok</p><i class="fa-solid fa-arrow-right"></i></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layanan Unggulan: Steam Inject (Dari Gambar Baru) -->
+  <div class="label" id="steam-inject">
+    <span class="label-left cyan">LAYANAN UNGGULAN</span>
+    <span class="label-badge">STEAM SERVICES • VERIFIED</span>
   </div>
 
-  </div></div>
+  <section class="steam-box" aria-label="Layanan Steam Inject">
+    <div class="steam-head">
+      <div class="steam-eyebrow"><i class="fa-brands fa-steam"></i> STEAM SERVICES</div>
+      <h2 class="steam-title">STEAM INJECT</h2>
+      <p class="steam-sub">Inject Game Steam Terbaik — Murah, Aman &amp; Cepat!</p>
 
-  <div class="label" id="rilis">RILIS TERBARU</div>
+      <div class="price-wrap">
+        <div class="price-tag">
+          <span>MULAI DARI</span>
+          <strong>30K</strong>
+        </div>
+        <div class="trust-strip">PROSES CEPAT • 100% AMAN &amp; LEGAL • ANTI REJECT</div>
+      </div>
+    </div>
+
+    <div class="feat-grid">
+      <div class="feat-item">
+        <i class="fa-solid fa-bolt c-bolt"></i>
+        <span>Proses Kilat (5 - 15 Menit)</span>
+      </div>
+      <div class="feat-item">
+        <i class="fa-solid fa-shield-halved c-shield"></i>
+        <span>100% Legal &amp; Aman Tanpa Ban</span>
+      </div>
+      <div class="feat-item">
+        <i class="fa-solid fa-gamepad c-pad"></i>
+        <span>Support Semua Game Steam</span>
+      </div>
+      <div class="feat-item">
+        <i class="fa-solid fa-sack-dollar c-coin"></i>
+        <span>Harga Termurah &amp; Terjangkau</span>
+      </div>
+    </div>
+
+    <div class="svc-grid">
+      <a class="svc-card" href="https://wa.me/6285817252664?text=Halo%20Nga.co%2C%20saya%20mau%20order%20Game%20Inject%20Steam" target="_blank" rel="noopener">
+        <span class="svc-ico"><i class="fa-solid fa-gamepad"></i></span>
+        <span>
+          <h3>Game Inject Steam</h3>
+          <p>Langsung Masuk Library</p>
+        </span>
+      </a>
+      <a class="svc-card" href="https://wa.me/6285817252664?text=Halo%20Nga.co%2C%20saya%20mau%20request%20game%20Steam%20Inject" target="_blank" rel="noopener">
+        <span class="svc-ico"><i class="fa-solid fa-comments"></i></span>
+        <span>
+          <h3>Sesuai Request</h3>
+          <p>Hubungi Admin</p>
+        </span>
+      </a>
+    </div>
+
+    <div class="steam-cta">
+      <a class="cta-dc" href="https://discord.gg/bnjMjWaqkR" target="_blank" rel="noopener">
+        <span class="dc-ico"><i class="fa-brands fa-discord"></i></span>
+        <span>
+          <h3>GABUNG DISCORD UNTUK ORDER</h3>
+          <p>Semua transaksi &amp; pricelist lengkap di server Discord</p>
+        </span>
+        <i class="fa-solid fa-arrow-right arrow"></i>
+      </a>
+      <a class="cta-wa" href="https://wa.me/6285817252664?text=Halo%20Nga.co%2C%20saya%20mau%20order%20Steam%20Inject" target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Order via WhatsApp: Fast Response</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Rilis Terbaru (Dari Web Lama) -->
+  <div class="label" id="rilis">
+    <span class="label-left">RILIS TERBARU</span>
+  </div>
+
   <button class="card product" id="openFoto">
     <div class="art"><img src="foto.jpg" alt="Dirt Town Hino500"></div>
-    <div class="info"><h3> Dirt Town Hino500</h3><span class="tag">Terbaru • v2.4</span></div>
+    <div class="info"><h3>Dirt Town Hino500</h3><span class="tag">Terbaru • v2.4</span></div>
   </button>
+
   <dialog id="popup" aria-label="Foto Paket Mod Pro">
     <form method="dialog"><button class="close" aria-label="Tutup">✕</button></form>
     <img src="foto.jpg" alt="Foto Paket Mod Pro">
   </dialog>
 </main>
-<footer><span>© Nga.co</span><span>Terpercaya &amp; Aman</span><span>link.nga.co</span></footer>
+
+<footer>
+  <div class="foot-link">Kunjungi: link.nga.co</div>
+  <div class="foot-meta">
+    <span>© Nga.co</span>
+    <span>•</span>
+    <span>Terpercaya &amp; Aman</span>
+    <span>•</span>
+    <span>Community Hub</span>
+  </div>
+</footer>
 
 <script>
   const menu = document.getElementById('menu');
