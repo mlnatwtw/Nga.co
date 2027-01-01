@@ -242,6 +242,65 @@
     background:var(--card);border:1px solid var(--line);color:#fff;font-size:16px;cursor:pointer
   }
 
+  /* Pojok Curhat */
+  .curhat-box{
+    border:1px solid rgba(56,189,248,.32);border-radius:18px;
+    background:rgba(15,22,36,.78);backdrop-filter:blur(10px);
+    padding:clamp(18px,3.8vw,24px);display:flex;flex-direction:column;height:480px
+  }
+  .curhat-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(148,163,184,.16)}
+  .curhat-title{font-size:18px;font-weight:800;display:flex;align-items:center;gap:9px}
+  .curhat-dot{width:9px;height:9px;border-radius:99px;background:var(--green);box-shadow:0 0 10px var(--green);animation:kedip 1.2s ease-in-out infinite}
+  .curhat-note{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+  .curhat-logout{
+    background:transparent;border:1px solid rgba(248,113,113,.35);color:#fca5a5;
+    border-radius:9px;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer;
+    text-transform:uppercase;letter-spacing:.06em;transition:background .2s,border-color .2s
+  }
+  .curhat-logout:hover{background:rgba(248,113,113,.12);border-color:#f87171}
+  .curhat-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:6px 6px 6px 2px;scroll-behavior:smooth}
+  .curhat-list::-webkit-scrollbar{width:6px}
+  .curhat-list::-webkit-scrollbar-track{background:transparent}
+  .curhat-list::-webkit-scrollbar-thumb{background:rgba(148,163,184,.25);border-radius:99px}
+  .curhat-empty{margin:auto;color:var(--muted);font-size:13.5px;font-style:italic;text-align:center}
+  .curhat-msg{display:flex;align-items:flex-start;gap:10px}
+  .curhat-msg.me{flex-direction:row-reverse}
+  .curhat-pfp{width:34px;height:34px;border-radius:99px;border:1px solid rgba(148,163,184,.3);object-fit:cover;flex:none;background:#1e293b}
+  .curhat-body{display:flex;flex-direction:column;max-width:76%;align-items:flex-start}
+  .curhat-msg.me .curhat-body{align-items:flex-end}
+  .curhat-name{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
+  .curhat-bubble{
+    padding:10px 14px;border-radius:16px;border-top-left-radius:4px;
+    background:rgba(30,41,59,.88);border:1px solid rgba(148,163,184,.2);
+    color:#f1f5f9;font-size:13.5px;line-height:1.45;word-break:break-word
+  }
+  .curhat-msg.me .curhat-bubble{
+    border-top-left-radius:16px;border-top-right-radius:4px;
+    background:linear-gradient(135deg,#2563eb,#4f46e5);border-color:rgba(96,165,250,.45);color:#fff
+  }
+  .curhat-foot{padding-top:14px}
+  .curhat-form{
+    display:flex;gap:8px;padding:7px;border-radius:14px;
+    background:rgba(15,23,42,.85);border:1px solid rgba(148,163,184,.25);transition:border-color .2s
+  }
+  .curhat-form:focus-within{border-color:var(--cyan)}
+  .curhat-form input{
+    flex:1;min-width:0;background:transparent;border:0;outline:none;
+    color:#fff;font-family:inherit;font-size:13.5px;padding:8px 10px
+  }
+  .curhat-form button{
+    background:linear-gradient(135deg,#2563eb,#0284c7);border:0;color:#fff;
+    border-radius:10px;padding:0 18px;font-size:12.5px;font-weight:700;cursor:pointer;transition:opacity .2s
+  }
+  .curhat-form button:hover{opacity:.9}
+  .curhat-login{
+    width:100%;background:#fff;color:#0f172a;border:0;border-radius:14px;
+    padding:12px 16px;font-size:13.5px;font-weight:700;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:10px;transition:background .2s
+  }
+  .curhat-login:hover{background:#e2e8f0}
+  .curhat-login img{width:17px;height:17px}
+
   /* Footer */
   footer{
     border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13px;
@@ -288,6 +347,7 @@
   <nav id="menu">
     <a href="#steam-inject">Steam Inject</a>
     <a href="#rilis">Rilis Terbaru</a>
+    <a href="#curhat">Pojok Curhat</a>
     <a href="https://discord.gg/bnjMjWaqkR" target="_blank" rel="noopener">Discord</a>
     <a href="https://wa.me/6285817252664" target="_blank" rel="noopener">WhatsApp</a>
     <a href="https://www.tiktok.com/@ngaco221" target="_blank" rel="noopener">TikTok</a>
@@ -412,6 +472,36 @@
     <form method="dialog"><button class="close" aria-label="Tutup">✕</button></form>
     <img src="foto.jpg" alt="Foto Paket Mod Pro">
   </dialog>
+
+  <!-- Pojok Curhat (Terhubung ke Firebase Firestore) -->
+  <div class="label" id="curhat">
+    <span class="label-left cyan">POJOK CURHAT</span>
+  </div>
+
+  <section class="curhat-box" aria-label="Live Curhat">
+    <div class="curhat-head">
+      <div>
+        <div class="curhat-title"><span class="curhat-dot"></span> Live Curhat</div>
+        <p class="curhat-note" id="curhatNote">Mode Baca Saja (Login untuk balas)</p>
+      </div>
+      <button type="button" class="curhat-logout" id="curhatLogout" style="display:none">Logout</button>
+    </div>
+
+    <div class="curhat-list" id="curhatList">
+      <div class="curhat-empty">Memanggil history obrolan...</div>
+    </div>
+
+    <div class="curhat-foot" id="curhatFoot">
+      <button type="button" class="curhat-login" id="curhatLogin">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+        <span>Sign in to Chat</span>
+      </button>
+      <form class="curhat-form" id="curhatForm" style="display:none">
+        <input type="text" id="curhatInput" placeholder="Tulis pesan..." autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -441,6 +531,132 @@
   const popup = document.getElementById('popup');
   document.getElementById('openFoto').onclick = () => popup.showModal();
   popup.onclick = e => { if (e.target === popup) popup.close(); };
+</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+  import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyB23UjVDMd0bEZv2Fg3_3QMmcqgBCz51cE",
+    authDomain: "mlnaportofolio.firebaseapp.com",
+    projectId: "mlnaportofolio",
+    storageBucket: "mlnaportofolio.firebasestorage.app",
+    messagingSenderId: "813509952609",
+    appId: "1:813509952609:web:568539ce7526931c575620"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+
+  const listEl = document.getElementById('curhatList');
+  const noteEl = document.getElementById('curhatNote');
+  const logoutBtn = document.getElementById('curhatLogout');
+  const loginBtn = document.getElementById('curhatLogin');
+  const formEl = document.getElementById('curhatForm');
+  const inputEl = document.getElementById('curhatInput');
+
+  let currentUser = null;
+  let cachedMessages = [];
+
+  const renderMessages = () => {
+    listEl.innerHTML = '';
+    if (cachedMessages.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'curhat-empty';
+      empty.textContent = 'Belum ada obrolan. Mulai curhat pertama!';
+      listEl.appendChild(empty);
+      return;
+    }
+    cachedMessages.forEach((msg) => {
+      const isMe = currentUser && msg.uid === currentUser.uid;
+      const row = document.createElement('div');
+      row.className = 'curhat-msg' + (isMe ? ' me' : '');
+
+      const pfp = document.createElement('img');
+      pfp.className = 'curhat-pfp';
+      pfp.src = msg.photoURL || 'https://via.placeholder.com/150';
+      pfp.referrerPolicy = 'no-referrer';
+      pfp.alt = 'pfp';
+
+      const body = document.createElement('div');
+      body.className = 'curhat-body';
+
+      const name = document.createElement('span');
+      name.className = 'curhat-name';
+      name.textContent = msg.displayName || 'User';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'curhat-bubble';
+      bubble.textContent = msg.text || '';
+
+      body.append(name, bubble);
+      row.append(pfp, body);
+      listEl.appendChild(row);
+    });
+    listEl.scrollTop = listEl.scrollHeight;
+  };
+
+  onAuthStateChanged(auth, (user) => {
+    currentUser = user;
+    if (user) {
+      noteEl.style.display = 'none';
+      logoutBtn.style.display = 'inline-block';
+      loginBtn.style.display = 'none';
+      formEl.style.display = 'flex';
+    } else {
+      noteEl.style.display = 'block';
+      logoutBtn.style.display = 'none';
+      loginBtn.style.display = 'flex';
+      formEl.style.display = 'none';
+    }
+    renderMessages();
+  });
+
+  const q = query(collection(db, 'messages'), orderBy('createdAt', 'asc'));
+  onSnapshot(q, (snapshot) => {
+    cachedMessages = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+    renderMessages();
+  }, (err) => {
+    console.error('Firestore Error:', err);
+  });
+
+  loginBtn.onclick = async () => {
+    try {
+      await signInWithPopup(auth, provider);
+    } catch (error) {
+      console.error('Login Error:', error.message);
+      if (error.code === 'auth/popup-blocked') {
+        await signInWithRedirect(auth, provider);
+      } else if (error.code === 'auth/unauthorized-domain') {
+        alert('Domain ini belum ditambahkan di Authorized Domains Firebase Console.');
+      }
+    }
+  };
+
+  logoutBtn.onclick = () => signOut(auth);
+
+  formEl.onsubmit = async (e) => {
+    e.preventDefault();
+    const text = inputEl.value.trim();
+    if (!text || !currentUser) return;
+    try {
+      await addDoc(collection(db, 'messages'), {
+        text,
+        uid: currentUser.uid,
+        displayName: currentUser.displayName || 'User',
+        photoURL: currentUser.photoURL || 'https://via.placeholder.com/150',
+        createdAt: serverTimestamp()
+      });
+      inputEl.value = '';
+    } catch (err) {
+      console.error('Gagal kirim pesan:', err);
+    }
+  };
 </script>
 </body>
 </html>
