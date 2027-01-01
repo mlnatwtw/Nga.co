@@ -119,10 +119,16 @@
     background:
       radial-gradient(500px 260px at 50% 0%, rgba(56,189,248,.16), transparent 70%),
       radial-gradient(400px 220px at 85% 35%, rgba(168,85,247,.14), transparent 70%),
-      linear-gradient(180deg, #0f1624 0%, #0b0f18 100%);
+      linear-gradient(180deg, #0d1422 0%, #090d16 100%);
     padding:clamp(22px,4.5vw,38px);
     box-shadow:0 20px 50px rgba(0,0,0,.45);
   }
+  .steam-box::before{
+    content:"";position:absolute;inset:0;
+    background:url("steam-bg.png") center 14% / 100% auto no-repeat;
+    opacity:.78;pointer-events:none;z-index:0;
+  }
+  .steam-box > *{position:relative;z-index:1}
   .steam-head{text-align:center;margin-bottom:26px}
   .steam-eyebrow{
     display:inline-flex;align-items:center;gap:8px;
@@ -248,6 +254,7 @@
   /* Responsive */
   @media(max-width:600px){
     .feat-grid,.svc-grid{grid-template-columns:1fr}
+    .steam-box::before{background-size:135% auto;background-position:center 10%;opacity:.45}
   }
   @media(max-width:480px){
     .grid{gap:12px}.tile{min-height:190px}.online{font-size:9px;padding:4px 7px}
